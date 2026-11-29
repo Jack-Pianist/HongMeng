@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>工作台 - 校园公寓报修与维修协同</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <i class="fas fa-tools"></i>
+      <span>校园公寓报修协同系统</span>
+    </div>
+    <div class="user-info">
+      <span id="displayName">用户</span>
+      <span class="role-badge" id="roleBadge">角色</span>
+      <button class="btn-logout" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i> 退出
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="welcome">
+      <h2>你好，<span id="welcomeName">同学</span></h2>
+      <p>选择下方功能开始处理报修业务。当前为 MVP 演示版本，数据为合成事实。</p>
+    </div>
+
+    <!-- 功能入口卡片 -->
+    <div class="feature-grid" id="featureGrid">
+      <div class="feature-card" onclick="showPanel('status')">
+        <div class="icon-wrap"><i class="fas fa-clipboard-list"></i></div>
+        <h3>报修单状态查询</h3>
+        <p>查看报修单时间线与当前节点</p>
+      </div>
+      <div class="feature-card" onclick="showPanel('explain')">
+        <div class="icon-wrap"><i class="fas fa-comments"></i></div>
+        <h3>智能状态解释</h3>
+        <p>RAG 驱动，带事实编号引用</p>
+      </div>
+      <div class="feature-card" onclick="showPanel('claim')">
+        <div class="icon-wrap"><i class="fas fa-hand-paper"></i></div>
+        <h3>异常件认领</h3>
+        <p>配件缺失 / 失约等异常接手</p>
+      </div>
+      <div class="feature-card" onclick="showPanel('metrics')">
+        <div class="icon-wrap"><i class="fas fa-chart-bar"></i></div>
+        <h3>三口径对照</h3>
+        <p>提交 / 维修 / 验收完成量对比</p>
+      </div>
+      <div class="feature-card" onclick="showPanel('kb')">
+        <div class="icon-wrap"><i class="fas fa-book-open"></i></div>
+        <h3>知识库问答</h3>
+        <p>基于调研事实的智能问答</p>
+      </div>
+      <div class="feature-card" onclick="showPanel('harness')">
+        <div class="icon-wrap"><i class="fas fa-vial"></i></div>
+        <h3>Harness 评测</h3>
+        <p>管理员运行准确性与红线检测</p>
+      </div>
+    </div>
+
+    <!-- 功能面板区域 -->
+    <!-- 1. 状态查询 -->
+    <div id="panel-status" class="panel">
+      <h3>
+        <i class="fas fa-clipboard-list"></i> 报修单状态查询
+        <button class="close-btn" onclick="hidePanels()"><i class="fas fa-times"></i></button>
+      </h3>
+      <div class="form-group">
+        <label>报修单号</label>
+        <input type="text" id="ticketId" value="BX20261118001" placeholder="例如 BX20261118001">
+      </div>
+      <button class="btn btn-primary" style="width:auto;" onclick="getStatus()">
+        <i class="fas fa-search"></i> 查询状态
+      </button>
+      <div id="statusResult" class="result-box"></div>
+    </div>
+
+    <!-- 2. 状态解释 -->
+    <div id="panel-explain" class="panel">
+      <h3>
+        <i class="fas fa-comments"></i> 智能状态解释
+        <button class="close-btn" onclick="hidePanels()"><i class="fas fa-times"></i></button>
+      </h3>
+      <div class="form-group">
+        <label>报修单号</label>
+        <input type="text" id="explainId" value="BX20261118001">
+      </div>
+      <button class="btn btn-primary" style="width:auto;" onclick="getExplain()">
+        <i class="fas fa-magic"></i> 生成解释
+      </button>
+      <div id="explainResult" class="result-box"></div>
+    </div>
+
+    <!-- 3. 异常认领 -->
+    <div id="panel-claim" class="panel">
+      <h3>
+        <i class="fas fa-hand-paper"></i> 异常件认领
+        <button class="close-btn" onclick="hidePanels()"><i class="fas fa-times"></i></button>
+      </h3>
+      <div class="form-group">
+        <label>报修单号</label>
+        <input type="text" id="claimId" value="BX20261118001">
+      </div>
+      <div class="form-group">
+        <label>备注（可选）</label>
+        <input type="text" id="claimNote" placeholder="例如：配件已到货，准备上门">
+      </div>
+      <button class="btn btn-primary" style="width:auto;" onclick="claimException()">
+        <i class="fas fa-check"></i> 确认认领
+      </button>
+      <div id="claimResult" class="result-box"></div>
+    </div>
+
+    <!-- 4. 三口径 -->
+    <div id="panel-metrics" class="panel">
+      <h3>
+        <i class="fas fa-chart-bar"></i> 三口径完成量对照
+        <button class="close-btn" onclick="hidePanels()"><i class="fas fa-times"></i></button>
+      </h3>
+      <button class="btn btn-primary" style="width:auto;" onclick="getMetrics()">
+        <i class="fas fa-sync"></i> 查看最近数据
+      </button>
+      <div id="metricsResult" class="result-box"></div>
+    </div>
+
+    <!-- 5. 知识库 -->
+    <div id="panel-kb" class="panel">
+      <h3>
+        <i class="fas fa-book-open"></i> 知识库问答
+        <button class="close-btn" onclick="hidePanels()"><i class="fas fa-times"></i></button>
+      </h3>
+      <div class="form-group">
+        <label>问题</label>
+        <textarea id="kbQuery" rows="3" style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:12px;font-size:1rem;" placeholder="例如：派单后为什么学生一直催问？">派单后为什么学生一直催问？</textarea>
+      </div>
+      <button class="btn btn-primary" style="width:auto;" onclick="askKB()">
+        <i class="fas fa-paper-plane"></i> 提问
+      </button>
+      <div id="kbResult" class="result-box"></div>
+    </div>
+
+    <!-- 6. Harness -->
+    <div id="panel-harness" class="panel">
+      <h3>
+        <i class="fas fa-vial"></i> Harness 评测
+        <button class="close-btn" onclick="hidePanels()"><i class="fas fa-times"></i></button>
+      </h3>
+      <p style="margin-bottom:14px;color:var(--text-muted);font-size:0.9rem;">仅管理员可运行。用于验证状态解释准确率与红线是否触碰。</p>
+      <button class="btn btn-primary" style="width:auto;" onclick="runHarness()">
+        <i class="fas fa-play"></i> 运行评测
+      </button>
+      <div id="harnessResult" class="result-box"></div>
+    </div>
+  </main>
+
+  <script>
+    // 登录检查
+    const token = localStorage.getItem('token');
+    if (!token) {
+      window.location.href = '/static/login.html';
+    }
+
+    const username = localStorage.getItem('username') || '用户';
+    const fullName = localStorage.getItem('full_name') || username;
+    const role = localStorage.getItem('role') || 'student';
+
+    const roleMap = {
+      admin: '系统管理员',
+      manager: '宿舍管理员',
+      worker: '维修员',
+      student: '学生',
+      supervisor: '督导'
+    };
+
+    document.getElementById('displayName').textContent = fullName;
+    document.getElementById('welcomeName').textContent = fullName;
+    document.getElementById('roleBadge').textContent = roleMap[role] || role;
+
+    function authHeaders() {
+      return { 'Authorization': 'Bearer ' + token };
+    }
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = '/static/login.html';
+    }
+
+    function showPanel(name) {
+      hidePanels();
+      const panel = document.getElementById('panel-' + name);
+      if (panel) panel.classList.add('active');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function hidePanels() {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    }
+
+    async function getStatus() {
+      const id = document.getElementById('ticketId').value;
+      const res = await fetch(`/tickets/${id}/status`, { headers: authHeaders() });
+      const data = await res.json();
+      const el = document.getElementById('statusResult');
+      el.style.display = 'block';
+      el.textContent = JSON.stringify(data, null, 2);
+    }
+
+    async function getExplain() {
+      const id = document.getElementById('explainId').value;
+      const res = await fetch(`/tickets/${id}/explain`, { headers: authHeaders() });
+      const data = await res.json();
+      const el = document.getElementById('explainResult');
+      el.style.display = 'block';
+      el.innerHTML = `<strong>解释：</strong>\n${data.explanation}\n\n<strong>来源：</strong> ${(data.sources || []).join(', ')}\n置信度: ${data.confidence}`;
+    }
+
+    async function claimException() {
+      const id = document.getElementById('claimId').value;
+      const note = document.getElementById('claimNote').value;
+      const res = await fetch(`/exceptions/${id}/claim`, {
+        method: 'POST',
+        headers: { ...authHeaders(), 'Content-Type': 'application/json' },
+        body: JSON.stringify({ claimant: username, note })
+      });
+      const data = await res.json();
+      const el = document.getElementById('claimResult');
+      el.style.display = 'block';
+      if (res.ok) {
+        el.textContent = JSON.stringify(data, null, 2);
+      } else {
+        el.textContent = '错误: ' + (data.detail || '操作失败');
+      }
+    }
+
+    async function getMetrics() {
+      const res = await fetch('/metrics/completion', { headers: authHeaders() });
+      const data = await res.json();
+      const el = document.getElementById('metricsResult');
+      el.style.display = 'block';
+      el.innerHTML = `日期: ${data.date}\n提交完成: ${data.submit_completed}\n维修完成: ${data.repair_completed}\n验收完成: ${data.accept_completed}\n差异: ${data.diff} 单 (${(data.diff_rate * 100).toFixed(1)}%)`;
+    }
+
+    async function askKB() {
+      const q = document.getElementById('kbQuery').value;
+      const res = await fetch(`/kb/ask?q=${encodeURIComponent(q)}`, { headers: authHeaders() });
+      const data = await res.json();
+      const el = document.getElementById('kbResult');
+      el.style.display = 'block';
+      el.innerHTML = `<strong>回答：</strong>\n${data.answer}\n\n<strong>来源：</strong> ${(data.sources || []).join(', ') || '无'}`;
+    }
+
+    async function runHarness() {
+      const res = await fetch('/harness/run', { headers: authHeaders() });
+      const el = document.getElementById('harnessResult');
+      el.style.display = 'block';
+      if (res.status === 403) {
+        el.textContent = '仅管理员可运行评测，请使用 admin 账号登录。';
+        return;
+      }
+      const data = await res.json();
+      el.textContent = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
