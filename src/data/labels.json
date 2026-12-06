@@ -1,0 +1,25 @@
+{
+  "nodes": {
+    "submitted": "已提交",
+    "assigned": "已派单",
+    "accepted_by_worker": "维修员已接单",
+    "waiting_parts": "等待配件",
+    "repaired": "维修完成",
+    "accepted_by_student": "学生已验收",
+    "closed": "已关闭",
+    "exception_claimed": "异常已认领"
+  },
+  "reasons": {
+    "assigned_but_not_accepted": "已派单，但维修员尚未接单（状态黑箱）",
+    "parts_missing": "配件缺失，等待异常认领",
+    "worker_no_show": "维修员失约，等待重新认领",
+    "waiting_student": "维修已完成，等待学生验收"
+  },
+  "explain_queries": {
+    "assigned_but_not_accepted": "派单后为什么学生一直催问？状态黑箱",
+    "parts_missing": "配件缺失的异常件怎么处理？",
+    "worker_no_show": "异常件怎么交接才算完成？",
+    "waiting_student": "验收通过才算完成吗？三套完成口径",
+    "closed": "跳过验收直接关闭的行为被禁止，报修必须学生验收后才能关闭"
+  }
+}

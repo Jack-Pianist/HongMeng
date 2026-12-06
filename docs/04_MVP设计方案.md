@@ -34,6 +34,8 @@
 | student | 查看自己提交的单的状态与解释 | 认领异常、看他人单 |
 | supervisor | 查看全部（默认只读） | 直接改业务数据 |
 
+公开注册只能创建学生。上表里的其他角色使用预置账号，接口会拒绝自助注册成管理员。
+
 ## 3. 红线落地
 
 - 解释接口强制带来源，无来源返回「尚无记录」
@@ -43,7 +45,9 @@
 ## 4. 数据
 
 - 合成事实：`src/data/facts.json`
-- 状态与指标为演示硬编码，真实项目改为只读快照库
+- 报修单与三口径指标改为只读快照：`src/data/tickets.json`、`src/data/metrics.json`
+- 不认识的单号或日期返回「尚无记录」，不编造状态
+- 真实项目把这两份快照换成宿舍系统的只读导出即可，仍然不回写原系统
 
 ## 5. 部署说明
 
@@ -58,7 +62,13 @@ python -m src.main
 - 启动命令：`uvicorn src.main:app --host 0.0.0.0 --port $PORT`
 - 环境变量：后续把 SECRET_KEY、管理员密码等放入环境变量
 
-部署后把公网地址回填到本 README。
+**静态演示（GitHub Pages）**：
+
+仓库里的页面可以不启动 Python，直接在浏览器里走完登录、查单、解释、认领、口径对照、知识库和评测。数据仍是 `src/data` 里的同一份快照。认领和注册只写在访客自己的浏览器里。
+
+地址：https://jack-pianist.github.io/HongMeng/
+
+发布方式见仓库 `.github/workflows/pages.yml`。合并到 `main` 后，若页面打不开，到 Settings → Pages → Build and deployment，把 Source 选成 **GitHub Actions**。这是仓库设置，工作流文件本身不会自动打开这个开关。
 
 ## 6. 里程碑建议（两周）
 

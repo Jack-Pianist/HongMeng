@@ -1,0 +1,111 @@
+[
+  {
+    "id": "BX20261118001",
+    "title": "A栋302 空调不制冷",
+    "building": "A栋",
+    "student": "student1",
+    "worker": "worker1",
+    "current_node": "assigned",
+    "waiting_reason": "assigned_but_not_accepted",
+    "exception_open": false,
+    "timeline": [
+      {"node": "submitted", "time": "2026-11-18 09:12", "operator": "学生-张三"},
+      {"node": "assigned", "time": "2026-11-18 10:05", "operator": "宿舍管理员-李四"},
+      {"node": "accepted_by_worker", "time": null, "operator": null},
+      {"node": "repaired", "time": null, "operator": null},
+      {"node": "accepted_by_student", "time": null, "operator": null},
+      {"node": "closed", "time": null, "operator": null}
+    ]
+  },
+  {
+    "id": "BX20261116014",
+    "title": "A栋415 洗手池配件缺失",
+    "building": "A栋",
+    "student": "student1",
+    "worker": null,
+    "current_node": "waiting_parts",
+    "waiting_reason": "parts_missing",
+    "exception_open": true,
+    "timeline": [
+      {"node": "submitted", "time": "2026-11-16 14:20", "operator": "学生-张三"},
+      {"node": "assigned", "time": "2026-11-16 15:02", "operator": "宿舍管理员-李四"},
+      {"node": "accepted_by_worker", "time": "2026-11-16 16:40", "operator": "维修员-王五"},
+      {"node": "waiting_parts", "time": "2026-11-16 16:55", "operator": "维修员-王五"},
+      {"node": "repaired", "time": null, "operator": null},
+      {"node": "accepted_by_student", "time": null, "operator": null},
+      {"node": "closed", "time": null, "operator": null}
+    ]
+  },
+  {
+    "id": "BX20261117006",
+    "title": "A栋208 维修员临时失约",
+    "building": "A栋",
+    "student": "student1",
+    "worker": "worker1",
+    "current_node": "accepted_by_worker",
+    "waiting_reason": "worker_no_show",
+    "exception_open": true,
+    "timeline": [
+      {"node": "submitted", "time": "2026-11-17 08:30", "operator": "学生-张三"},
+      {"node": "assigned", "time": "2026-11-17 09:10", "operator": "宿舍管理员-李四"},
+      {"node": "accepted_by_worker", "time": "2026-11-17 09:40", "operator": "维修员-王五"},
+      {"node": "repaired", "time": null, "operator": null},
+      {"node": "accepted_by_student", "time": null, "operator": null},
+      {"node": "closed", "time": null, "operator": null}
+    ]
+  },
+  {
+    "id": "BX20261112003",
+    "title": "A栋302 灯管已更换，待验收",
+    "building": "A栋",
+    "student": "student1",
+    "worker": "worker1",
+    "current_node": "repaired",
+    "waiting_reason": "waiting_student",
+    "exception_open": false,
+    "timeline": [
+      {"node": "submitted", "time": "2026-11-12 11:05", "operator": "学生-张三"},
+      {"node": "assigned", "time": "2026-11-12 11:40", "operator": "宿舍管理员-李四"},
+      {"node": "accepted_by_worker", "time": "2026-11-12 13:15", "operator": "维修员-王五"},
+      {"node": "repaired", "time": "2026-11-12 15:48", "operator": "维修员-王五"},
+      {"node": "accepted_by_student", "time": null, "operator": null},
+      {"node": "closed", "time": null, "operator": null}
+    ]
+  },
+  {
+    "id": "BX20261109002",
+    "title": "A栋106 门锁维修已关闭",
+    "building": "A栋",
+    "student": "student1",
+    "worker": "worker1",
+    "current_node": "closed",
+    "waiting_reason": null,
+    "exception_open": false,
+    "timeline": [
+      {"node": "submitted", "time": "2026-11-09 10:18", "operator": "学生-张三"},
+      {"node": "assigned", "time": "2026-11-09 10:46", "operator": "宿舍管理员-李四"},
+      {"node": "accepted_by_worker", "time": "2026-11-09 14:02", "operator": "维修员-王五"},
+      {"node": "repaired", "time": "2026-11-09 16:20", "operator": "维修员-王五"},
+      {"node": "accepted_by_student", "time": "2026-11-09 18:05", "operator": "学生-张三"},
+      {"node": "closed", "time": "2026-11-09 18:06", "operator": "系统（验收后关闭）"}
+    ]
+  },
+  {
+    "id": "BX20261110021",
+    "title": "B栋511 热水器不加热",
+    "building": "B栋",
+    "student": "student2",
+    "worker": "worker2",
+    "current_node": "assigned",
+    "waiting_reason": "assigned_but_not_accepted",
+    "exception_open": false,
+    "timeline": [
+      {"node": "submitted", "time": "2026-11-10 19:22", "operator": "学生-赵六"},
+      {"node": "assigned", "time": "2026-11-10 19:40", "operator": "宿舍管理员-周七"},
+      {"node": "accepted_by_worker", "time": null, "operator": null},
+      {"node": "repaired", "time": null, "operator": null},
+      {"node": "accepted_by_student", "time": null, "operator": null},
+      {"node": "closed", "time": null, "operator": null}
+    ]
+  }
+]

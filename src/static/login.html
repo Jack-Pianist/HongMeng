@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>登录 - 校园公寓报修与维修协同</title>
-  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M9 20.5l4.2-8 3.3 5.2 2.2-3.2L23 20.5' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
@@ -33,19 +34,21 @@
       </form>
 
       <div class="auth-footer">
-        还没有账号？ <a href="/static/register.html">立即注册</a>
+        还没有账号？ <a href="register.html">立即注册</a>
       </div>
 
       <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 0.8rem; color: #94a3b8;">
         <p style="margin-bottom: 6px;"><strong>演示账号：</strong></p>
         <p>管理员 admin / admin123</p>
-        <p>宿舍管理员 manager1 / manager123</p>
+        <p>宿舍管理员 manager1 / manager123（只看 A 栋）</p>
         <p>维修员 worker1 / worker123</p>
-        <p>学生 student1 / student123</p>
+        <p>学生 student1 / student123（A 栋），student2 / student123（B 栋）</p>
+        <p>督导 supervisor1 / super123（只读）</p>
       </div>
     </div>
   </div>
 
+  <script src="js/demo.js"></script>
   <script>
     const form = document.getElementById('loginForm');
     const errorMsg = document.getElementById('errorMsg');
@@ -87,7 +90,7 @@
           localStorage.setItem('full_name', me.full_name || username);
         }
 
-        window.location.href = '/static/dashboard.html';
+        window.location.href = 'dashboard.html';
       } catch (err) {
         errorMsg.textContent = err.message || '登录失败，请重试';
         errorMsg.style.display = 'block';

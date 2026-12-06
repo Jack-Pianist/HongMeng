@@ -1,7 +1,16 @@
 ﻿.venv/
+venv/
 __pycache__/
 *.pyc
 *.pyo
 .env
 .DS_Store
 *.log
+.idea/
+.vscode/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+_site/

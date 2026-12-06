@@ -1,0 +1,49 @@
+name: 发布 GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+      - cursor/polish-hongmeng-1a79
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 组装静态站点
+        run: |
+          rm -rf _site
+          mkdir -p _site/css _site/js _site/data
+          cp src/static/*.html _site/
+          cp src/static/css/*.css _site/css/
+          cp src/static/js/*.js _site/js/
+          cp src/data/*.json _site/data/
+          test -f _site/login.html
+          test -f _site/js/demo.js
+          test -f _site/data/facts.json
+          test -f _site/data/tickets.json
+
+      - name: 上传产物
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
