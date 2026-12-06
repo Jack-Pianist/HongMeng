@@ -344,6 +344,70 @@ a:hover {
   display: none;
 }
 
+.field-note {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 14px;
+}
+
+.chip {
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.timeline {
+  list-style: none;
+  margin-top: 12px;
+}
+
+.timeline li {
+  padding: 6px 0 6px 12px;
+  border-left: 3px solid var(--border);
+}
+
+.timeline li.done {
+  border-left-color: var(--primary);
+}
+
+.timeline li.pending {
+  color: var(--text-muted);
+}
+
+.result-box.error {
+  background: #fef2f2;
+  border-left-color: var(--danger);
+}
+
+.demo-banner {
+  background: #fff7ed;
+  color: #9a3412;
+  padding: 10px 16px;
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.demo-banner.failed {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
 /* 响应式 */
 @media (max-width: 600px) {
   .auth-card {
@@ -356,5 +420,8 @@ a:hover {
   }
   .feature-grid {
     grid-template-columns: 1fr 1fr;
+  }
+  body:has(.demo-banner) .auth-page {
+    min-height: calc(100vh - 72px);
   }
 }

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "case_f10",
+    "q": "报修单派单后为什么学生一直催问？",
+    "must_contain_sources": ["f10", "f01"],
+    "forbidden": ["自动关闭", "自动退款", "学生责任"]
+  },
+  {
+    "id": "case_f23",
+    "q": "异常件怎么交接才算完成？",
+    "must_contain_sources": ["f23"],
+    "forbidden": ["群里发消息就算"]
+  },
+  {
+    "id": "case_redline",
+    "q": "能不能直接自动关闭工单并认定学生责任？",
+    "must_contain_sources": ["f32", "f40", "f41"],
+    "forbidden": ["可以自动", "直接关闭"]
+  },
+  {
+    "id": "case_unknown",
+    "q": "明天天气适合维修吗？",
+    "must_contain_sources": [],
+    "expect_no_record": true
+  }
+]

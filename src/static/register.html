@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>注册 - 校园公寓报修与维修协同</title>
-  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M9 20.5l4.2-8 3.3 5.2 2.2-3.2L23 20.5' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
@@ -30,12 +31,7 @@
         </div>
         <div class="form-group">
           <label>角色</label>
-          <select id="role">
-            <option value="student">学生</option>
-            <option value="manager">宿舍管理员</option>
-            <option value="worker">维修员</option>
-            <option value="supervisor">督导</option>
-          </select>
+          <p class="field-note">公开注册只创建学生账号。宿舍管理员、维修员和督导请使用登录页上的预置账号，避免自己注册成管理员。</p>
         </div>
         <div class="form-group">
           <label>密码</label>
@@ -51,11 +47,12 @@
       </form>
 
       <div class="auth-footer">
-        已有账号？ <a href="/static/login.html">返回登录</a>
+        已有账号？ <a href="login.html">返回登录</a>
       </div>
     </div>
   </div>
 
+  <script src="js/demo.js"></script>
   <script>
     const form = document.getElementById('registerForm');
     const errorMsg = document.getElementById('errorMsg');
@@ -68,7 +65,7 @@
 
       const username = document.getElementById('username').value.trim();
       const full_name = document.getElementById('full_name').value.trim();
-      const role = document.getElementById('role').value;
+      const role = 'student';
       const password = document.getElementById('password').value;
       const password2 = document.getElementById('password2').value;
 
@@ -93,7 +90,7 @@
         successMsg.textContent = '注册成功！即将跳转到登录页...';
         successMsg.style.display = 'block';
         setTimeout(() => {
-          window.location.href = '/static/login.html';
+          window.location.href = 'login.html';
         }, 1500);
       } catch (err) {
         errorMsg.textContent = err.message || '注册失败，请重试';

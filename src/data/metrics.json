@@ -1,0 +1,8 @@
+{
+  "2026-11-17": {
+    "submit_completed": 1280,
+    "repair_completed": 1156,
+    "accept_completed": 1124,
+    "note": "合成周报快照，对应事实 f53。差异 = 提交完成 − 验收完成。其他日期没有快照，不能编造。"
+  }
+}
